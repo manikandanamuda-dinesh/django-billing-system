@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing System - Page 1</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { display: flex; justify-content: space-between; border-top: 1px solid #000; padding-top: 20px; }
+        .section { width: 45%; border: 1px solid #ccc; padding: 15px; }
+        .product-row { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Billing Page</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <p>Customer Email: <input type="email" name="email" required></p>
+        
+        <div class="container">
+            <div class="section" id="bill-section">
+                <h3>Bill Section</h3>
+                <div id="product-list">
+                    <div class="product-row">
+                        <input type="text" name="product_id[]" placeholder="Product ID" required>
+                        <input type="number" name="quantity[]" placeholder="Quantity" required>
+                    </div>
+                </div>
+                <button type="button" onclick="addProduct()">Add New</button>
+            </div>
+
+            <div class="section">
+                <h3>Denominations (Shop Stock)</h3>
+                <p>500: <input type="number" name="d500" value="0"></p>
+                <p>50: <input type="number" name="d50" value="0"></p>
+                <p>20: <input type="number" name="d20" value="0"></p>
+                <p>10: <input type="number" name="d10" value="0"></p>
+                <p>5: <input type="number" name="d5" value="0"></p>
+                <p>2: <input type="number" name="d2" value="0"></p>
+                <p>1: <input type="number" name="d1" value="0"></p>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <p>Cash paid by customer: <input type="number" step="0.01" name="cash_paid" required></p>
+            <button type="submit" style="background: green; color: white; padding: 10px 20px;">Generate Bill</button>
+        </div>
+    </form>
+
+    <script>
+        function addProduct() {
+            const container = document.getElementById('product-list');
+            const newRow = document.createElement('div');
+            newRow.className = 'product-row';
+            newRow.innerHTML = `
+                <input type="text" name="product_id[]" placeholder="Product ID" required>
+                <input type="number" name="quantity[]" placeholder="Quantity" required>
+            `;
+            container.appendChild(newRow);
+        }
+    </script>
+</body>
+</html>

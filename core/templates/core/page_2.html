@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice - Page 2</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h2>Invoice Summary</h2>
+    <p>Customer Email: {{ email }}</p>
+
+    <table>
+        <tr>
+            <th>Product ID</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Purchase Price</th>
+            <th>Tax %</th>
+            <th>Tax Payable</th>
+            <th>Total Price</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.qty }}</td>
+            <td>{{ item.subtotal }}</td>
+            <td>{{ item.tax_p }}%</td>
+            <td>{{ item.tax_v }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Total price without tax: {{ total_no_tax }}</p>
+    <p>Total tax payable: {{ total_tax }}</p>
+    <p>Net price: {{ net_price }}</p>
+    <p><strong>Rounded down value (Final Bill): {{ rounded_net }}</strong></p>
+    <hr>
+    <h3>Balance to return: {{ balance }}</h3>
+    <h4>Denomination Breakdown:</h4>
+    <ul>
+        {% for note, count in change.items %}
+            <li>{{ note }} Note(s) : {{ count }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'billing_view' %}">Back to Billing</a>
+</body>
+</html>
